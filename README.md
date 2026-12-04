@@ -25,8 +25,8 @@ A simple Python Telegram bot that automatically fetches the **Word of the Day** 
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
+git clone https://github.com/TorhamDev/YOUR_REPOSITORY.git
+cd Banana-Daily-Word-Bot
 ```
 
 **2. Install dependencies**
