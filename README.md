@@ -25,7 +25,7 @@ A simple Python Telegram bot that automatically fetches the **Word of the Day** 
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/TorhamDev/YOUR_REPOSITORY.git
+git clone https://github.com/TorhamDev/Banana-Daily-Word-Bot.git
 cd Banana-Daily-Word-Bot
 ```
 
@@ -33,28 +33,29 @@ cd Banana-Daily-Word-Bot
 
 ```bash
 pip install requests beautifulsoup4
+pip install requests requests
+```
+
+OR USING UV
+
+```bash
+uv sync
 ```
 
 **3. Configure your Telegram bot token**
 
-Set your bot token as an environment variable.
-
-Linux/macOS:
-
-```bash
-export TELEGRAM_BOT_TOKEN="YOUR_BOT_TOKEN"
-```
-
-Windows PowerShell:
-
-```powershell
-$env:TELEGRAM_BOT_TOKEN="YOUR_BOT_TOKEN"
-```
+Set your bot token as an environment variable. inside the code
 
 **4. Run the bot**
 
 ```bash
 python main.py
+```
+
+OR USING UV
+
+```bash
+uv run main.py
 ```
 
 ## ⚙️ Configuration
