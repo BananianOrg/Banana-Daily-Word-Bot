@@ -2,7 +2,8 @@ import html
 import json
 import os
 import time
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -13,6 +14,10 @@ BASE_URL = f"https://api.telegram.org/bot{TOKEN}"
 DAILY_WORD_URL = "https://www.vocabulary.com/word-of-the-day/"
 GROUPS_FILE = "groups.json"
 LAST_WOTD_DATE = None
+
+
+def date_now(tz_name: str = "Asia/Tehran"):
+    return datetime.now(ZoneInfo(tz_name)).date()
 
 
 def get_groups():
@@ -93,7 +98,7 @@ def send_message_to_all_groups(
 
         if response.ok:
             print(f"Sent to: {title}")
-            LAST_WOTD_DATE = date.today()
+            LAST_WOTD_DATE = date_now().today()
 
         else:
             print(f"Failed: {title} - {response.text}")
@@ -130,9 +135,9 @@ def daily_word_handler():
 def main():
     # big brain move i know :D
     while True:
-        if date.today() != LAST_WOTD_DATE:
+        if date_now().today() != LAST_WOTD_DATE:
             daily_word_handler()
-            print(f"Today's Word Have been Sent {date.today()}")
+            print(f"Today's Word Have been Sent {date_now().today()}")
 
         print("Start Waiting for 3h")
         time.sleep(3 * 60 * 60)
