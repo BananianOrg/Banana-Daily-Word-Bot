@@ -8,11 +8,14 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 
-TOKEN = "8729125777:AAGSmAVKTgnGhmaHkSX2p5-A_Hfd8zpIpFk"
+TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+if not TOKEN:
+    raise ValueError("TELEGRAM_BOT_TOKEN environment variable is not set!")
 
 BASE_URL = f"https://api.telegram.org/bot{TOKEN}"
 DAILY_WORD_URL = "https://www.vocabulary.com/word-of-the-day/"
-GROUPS_FILE = "groups.json"
+GROUPS_FILE = os.getenv("GROUPS_FILE", "groups.json")
+
 LAST_WOTD_DATE = None
 
 
