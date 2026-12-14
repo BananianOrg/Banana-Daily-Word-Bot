@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 
-TOKEN = "Your-Token-Here"
+TOKEN = "8729125777:AAGSmAVKTgnGhmaHkSX2p5-A_Hfd8zpIpFk"
 
 BASE_URL = f"https://api.telegram.org/bot{TOKEN}"
 DAILY_WORD_URL = "https://www.vocabulary.com/word-of-the-day/"
@@ -98,7 +98,7 @@ def send_message_to_all_groups(
 
         if response.ok:
             print(f"Sent to: {title}")
-            LAST_WOTD_DATE = date_now().today()
+            LAST_WOTD_DATE = date_now()
 
         else:
             print(f"Failed: {title} - {response.text}")
@@ -135,9 +135,9 @@ def daily_word_handler():
 def main():
     # big brain move i know :D
     while True:
-        if date_now().today() != LAST_WOTD_DATE:
+        if date_now() != LAST_WOTD_DATE:
             daily_word_handler()
-            print(f"Today's Word Have been Sent {date_now().today()}")
+            print(f"Today's Word Have been Sent {date_now()}")
 
         print("Start Waiting for 3h")
         time.sleep(3 * 60 * 60)
