@@ -1,3 +1,4 @@
+
 FROM python:3.13-slim
 
 RUN apt-get update && \
@@ -15,13 +16,13 @@ ENV PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:$PATH"
 
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-install-project --no-dev
 
+RUN uv sync --frozen --no-install-project --no-dev
 
 COPY main.py ./
 
-RUN mkdir -p /app/data && \
-    useradd -m -u 1000 appuser && \
+RUN useradd -m -u 1000 -s /bin/sh appuser && \
+    mkdir -p /app/data && \
     chown -R appuser:appuser /app
 
 USER appuser
